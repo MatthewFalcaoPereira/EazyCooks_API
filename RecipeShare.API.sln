@@ -1,0 +1,31 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36401.2
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecipeShare.API", "RecipeShare.API.csproj", "{5A3B8924-AA11-122C-DF2A-8CDEB34D7114}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RecipeShare", "..\RecipeShare\RecipeShare.csproj", "{0B260ACC-72F2-4FCE-AFDE-33E46134FEB9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{5A3B8924-AA11-122C-DF2A-8CDEB34D7114}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A3B8924-AA11-122C-DF2A-8CDEB34D7114}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A3B8924-AA11-122C-DF2A-8CDEB34D7114}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A3B8924-AA11-122C-DF2A-8CDEB34D7114}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0B260ACC-72F2-4FCE-AFDE-33E46134FEB9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0B260ACC-72F2-4FCE-AFDE-33E46134FEB9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0B260ACC-72F2-4FCE-AFDE-33E46134FEB9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0B260ACC-72F2-4FCE-AFDE-33E46134FEB9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {81E93484-B604-4E86-A660-093ED613F48C}
+	EndGlobalSection
+EndGlobal

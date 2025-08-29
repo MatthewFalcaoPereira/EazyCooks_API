@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>RecipeShare</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, sans-serif; margin: 2rem; }
+    form, .card { border: 1px solid #ddd; padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+    .row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    input, textarea { width: 100%; }
+    ul { padding-left: 1rem; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>RecipeShare</h1>
+
+  <div class="card">
+    <h2>Filter</h2>
+    <input id="filterTag" placeholder="e.g. Gluten-Free" />
+    <button id="btnFilter">Apply</button>
+    <button id="btnClear">Clear</button>
+  </div>
+
+  <div class="card">
+    <h2>Add Recipe</h2>
+    <div id="addError" class="error"></div>
+    <form id="addForm">
+      <div class="row">
+        <label>Title <input id="title" required maxlength="100" /></label>
+        <label>Cooking Time (minutes) <input id="time" type="number" min="1" required /></label>
+      </div>
+      <label>Ingredients (comma-separated)<br/><textarea id="ingredients" rows="3"></textarea></label><br/>
+      <label>Steps<br/><textarea id="steps" rows="4"></textarea></label><br/>
+      <label>Dietary Tags (comma-separated)<br/><input id="tags" /></label><br/>
+      <button type="submit">Create</button>
+    </form>
+  </div>
+
+  <h2>Recipes</h2>
+  <div id="list"></div>
+
+  <script>
+    const api = '/api/recipes';
+    const list = document.getElementById('list');
+
+    async function load(tag = '') {
+      const url = tag ? `${api}?dietaryTag=${encodeURIComponent(tag)}` : api;
+      const res = await fetch(url);
+      if (!res.ok) { list.innerHTML = `<div class="error">Failed to load: ${res.status}</div>`; return; }
+      const data = await res.json();
+      render(data);
+    }
+
+    function render(items) {
+      list.innerHTML = '';
+      items.forEach(r => {
+        const el = document.createElement('div');
+        el.className = 'card';
+        el.innerHTML = `
+          <h3>${r.title} <small>(${r.cookingTimeInMinutes} min)</small></h3>
+          <p><b>Ingredients:</b> ${r.ingredients || ''}</p>
+          <p><b>Steps:</b> ${r.steps || ''}</p>
+          <p><b>Tags:</b> ${r.dietaryTags || ''}</p>
+          <button data-id="${r.id}" class="btnDelete">Delete</button>
+        `;
+        list.appendChild(el);
+      });
+      document.querySelectorAll('.btnDelete').forEach(b => b.addEventListener('click', del));
+    }
+
+    async function del(e) {
+      const id = e.target.getAttribute('data-id');
+      if (!confirm('Delete recipe #' + id + '?')) return;
+      const res = await fetch(`${api}/${id}`, { method: 'DELETE' });
+      if (res.ok) load(document.getElementById('filterTag').value || '');
+      else alert('Delete failed: ' + res.status);
+    }
+
+    document.getElementById('btnFilter').onclick = () => load(document.getElementById('filterTag').value || '');
+    document.getElementById('btnClear').onclick = () => { document.getElementById('filterTag').value=''; load(); };
+
+    document.getElementById('addForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      document.getElementById('addError').textContent = '';
+      const payload = {
+        title: document.getElementById('title').value.trim(),
+        cookingTimeInMinutes: Number(document.getElementById('time').value),
+        ingredients: document.getElementById('ingredients').value.trim(),
+        steps: document.getElementById('steps').value.trim(),
+        dietaryTags: document.getElementById('tags').value.trim()
+      };
+      const res = await fetch(api, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (res.ok) {
+        e.target.reset();
+        load();
+      } else {
+        const problem = await res.json().catch(() => ({}));
+        document.getElementById('addError').textContent = problem.title || 'Validation failed';
+      }
+    });
+
+    load();
+  </script>
+</body>
+</html>
